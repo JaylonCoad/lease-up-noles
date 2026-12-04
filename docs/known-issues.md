@@ -6,12 +6,12 @@ These are the issues that remain open at final submission and are not resolved b
 
 These were listed in the project proposal and the Requirements Document (RD) as stretch goals ("if time allows"). The seven core features were completed first, as planned, and the team did not have time for the stretch features. The app is fully usable without them.
 
-| Issue | RD requirement | What it would add | Why it is not done |
-|---|---|---|---|
-| #36 | FR8 | Favorites/saved listings for registered users | Stretch goal; core features took the whole schedule |
-| #37 | FR9 | Side-by-side comparison of 2-3 saved listings | Depends on #36 |
-| #38 | FR10 | Map view with visual pins | Stretch goal; would need an outside map service that is free to use (NFR3.3) |
-| #39 | FR11 | Real driving/walking distance from a mapping API | Opt-in stretch goal; paid mapping APIs conflict with our no-cost requirement (NFR3) |
+| Issue | RD requirement | What it would add                                | Why it is not done                                                                  |
+| ----- | -------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| #36   | FR8            | Favorites/saved listings for registered users    | Stretch goal; core features took the whole schedule                                 |
+| #37   | FR9            | Side-by-side comparison of 2-3 saved listings    | Depends on #36                                                                      |
+| #38   | FR10           | Map view with visual pins                        | Stretch goal; would need an outside map service that is free to use (NFR3.3)        |
+| #39   | FR11           | Real driving/walking distance from a mapping API | Opt-in stretch goal; paid mapping APIs conflict with our no-cost requirement (NFR3) |
 
 ## Core issues closed without a separate pull request
 
@@ -22,7 +22,6 @@ These two issues were planned as their own pull requests, but their work was don
 
 ## Other known limitations
 
-- **Accessibility and mobile checks were manual.** We viewed the site at phone width and larger, but did not run a formal accessibility audit (screen reader, contrast tool). (Issue #40)
 - **Performance was not timed.** Filtering and sorting run in the database and distances are stored, so pages are fast with the seed data, but we did not measure load time with a tool (NFR4.3).
 - **Seed script distance constant.** `scripts/seed-listings.ts` has a campus reference point (30.4419, -84.2985) that differs from the Westcott Fountain point used by the database (30.44072, -84.29115) and the RD. The stored distance comes from the database trigger, so listing distances are correct, but the constant in the seed script is misleading and should be removed or aligned in future work.
 - **Display name is optional at sign up.** A user who leaves it blank has their reviews shown without a name.

@@ -6,7 +6,7 @@ import type { ReviewWithAuthor } from "@/types/review";
 export function ReviewList({ reviews }: { reviews: ReviewWithAuthor[] }) {
   if (reviews.length === 0) {
     return (
-      <p className="mt-2 text-sm text-zinc-500">
+      <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">
         No reviews yet. Be the first to review this place.
       </p>
     );
@@ -18,13 +18,13 @@ export function ReviewList({ reviews }: { reviews: ReviewWithAuthor[] }) {
         <li key={review.id} className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
           <div className="flex items-center justify-between gap-3">
             <span
-              className="text-amber-500"
+              className="text-amber-700 dark:text-amber-400"
               role="img"
               aria-label={`${review.rating} out of ${MAX_RATING} stars`}
             >
               {ratingStars(review.rating)}
             </span>
-            <time dateTime={review.created_at} className="text-xs text-zinc-500">
+            <time dateTime={review.created_at} className="text-xs text-zinc-500 dark:text-zinc-400">
               {formatReviewDate(review.created_at)}
             </time>
           </div>

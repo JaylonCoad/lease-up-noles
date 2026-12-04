@@ -43,11 +43,13 @@ export function AuthForm({ mode }: AuthFormProps) {
       </label>
 
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {state.error}
         </p>
       )}
-      {state?.message && <p className="text-sm text-green-700">{state.message}</p>}
+      {state?.message && (
+        <p className="text-sm text-green-700 dark:text-green-400">{state.message}</p>
+      )}
 
       <button
         type="submit"

@@ -101,16 +101,16 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
 
       <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div>
-          <dt className="text-xs text-zinc-500">Rent</dt>
+          <dt className="text-xs text-zinc-500 dark:text-zinc-400">Rent</dt>
           <dd className="text-lg font-semibold">{priceFormat.format(listing.price)}</dd>
-          <dd className="text-xs text-zinc-500">per person / mo</dd>
+          <dd className="text-xs text-zinc-500 dark:text-zinc-400">per person / mo</dd>
         </div>
         <div>
-          <dt className="text-xs text-zinc-500">Bedrooms</dt>
+          <dt className="text-xs text-zinc-500 dark:text-zinc-400">Bedrooms</dt>
           <dd className="text-lg font-semibold">{bedroomLabel(listing.bedrooms)}</dd>
         </div>
         <div>
-          <dt className="text-xs text-zinc-500">Distance to campus</dt>
+          <dt className="text-xs text-zinc-500 dark:text-zinc-400">Distance to campus</dt>
           <dd className="text-lg font-semibold">
             {listing.distance_miles === null
               ? "Unavailable"
@@ -118,7 +118,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-zinc-500">Rating</dt>
+          <dt className="text-xs text-zinc-500 dark:text-zinc-400">Rating</dt>
           {reviews === null ? (
             <dd className="text-lg font-semibold">Unavailable</dd>
           ) : average === null ? (
@@ -126,12 +126,12 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
           ) : (
             <>
               <dd className="text-lg font-semibold">
-                <span className="text-amber-500" aria-hidden>
+                <span className="text-amber-700 dark:text-amber-400" aria-hidden>
                   ★
                 </span>{" "}
                 {average.toFixed(1)}
               </dd>
-              <dd className="text-xs text-zinc-500">{reviewCountLabel(reviews.length)}</dd>
+              <dd className="text-xs text-zinc-500 dark:text-zinc-400">{reviewCountLabel(reviews.length)}</dd>
             </>
           )}
         </div>
@@ -151,7 +151,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-sm text-zinc-500">No amenities listed.</p>
+          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">No amenities listed.</p>
         )}
       </section>
 
@@ -178,7 +178,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
           Reviews{reviews && reviews.length > 0 ? ` (${reviews.length})` : ""}
         </h2>
         {reviews === null ? (
-          <p className="mt-2 text-sm text-red-600">Reviews couldn&apos;t be loaded right now.</p>
+          <p className="mt-2 text-sm text-red-600 dark:text-red-400">Reviews couldn&apos;t be loaded right now.</p>
         ) : (
           <ReviewList reviews={reviews} />
         )}
