@@ -24,7 +24,8 @@ export function ReviewForm({
 
   // After a successful post the page re-renders with alreadyReviewed = true. This component stays
   // mounted, so the thank-you below still shows instead of being replaced.
-  if (state?.message) return <p className="mt-2 text-sm text-green-700">{state.message}</p>;
+  if (state?.message)
+    return <p className="mt-2 text-sm text-green-700 dark:text-green-400">{state.message}</p>;
   if (alreadyReviewed) {
     return (
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
@@ -58,13 +59,17 @@ export function ReviewForm({
           onChange={(event) => setCommentLength(event.target.value.length)}
           className="w-full rounded-md border border-zinc-300 px-3 py-2 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
         />
-        <span className={`text-xs ${overLimit ? "text-red-600" : "text-zinc-500"}`}>
-          {commentLength} / {MAX_COMMENT_LENGTH} characters
+        {/* Over the limit is said in words, not only by color, and announced politely to screen readers. */}
+        <span
+          aria-live="polite"
+          className={`text-xs ${overLimit ? "text-red-600 dark:text-red-400" : "text-zinc-500 dark:text-zinc-400"}`}
+        >
+          {commentLength} / {MAX_COMMENT_LENGTH} characters{overLimit && " (over limit)"}
         </span>
       </label>
 
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {state.error}
         </p>
       )}

@@ -11,7 +11,7 @@ export function ConfirmSubmitButton({
   return (
     <button
       type="submit"
-      className="text-red-600 underline"
+      className="text-red-600 underline dark:text-red-400"
       onClick={(event) => {
         if (!window.confirm(message)) event.preventDefault();
       }}

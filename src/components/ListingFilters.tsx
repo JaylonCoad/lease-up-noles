@@ -130,7 +130,7 @@ export function ListingFilters({ filters, sort }: { filters: Filters; sort: List
           name="sort"
           value={current.sort}
           onChange={(event) => setDraft({ ...current, sort: event.target.value as ListingSort })}
-          className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 focus:border-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
         >
           {SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -157,7 +157,7 @@ export function ListingFilters({ filters, sort }: { filters: Filters; sort: List
         >
           Clear filters
         </Link>
-        {isPending && <span className="text-xs text-zinc-500">Updating…</span>}
+        {isPending && <span className="text-xs text-zinc-500 dark:text-zinc-400">Updating…</span>}
       </div>
     </form>
   );

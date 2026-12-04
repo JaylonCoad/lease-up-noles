@@ -30,7 +30,7 @@ export function ListingCard({ listing }: { listing: RatedListing }) {
           <span className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
             {priceFormat.format(listing.price)}
           </span>
-          <span className="block text-xs text-zinc-500">per person / mo</span>
+          <span className="block text-xs text-zinc-500 dark:text-zinc-400">per person / mo</span>
         </p>
       </div>
       <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{listing.address}</p>
