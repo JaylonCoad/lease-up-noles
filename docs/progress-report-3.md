@@ -53,7 +53,7 @@ During this increment, our team finished the remaining core features of the appl
 
 ## 6) Known issues and future work
 
-This is the final increment, so there is no next increment planned. The items below remain open at final submission. Each one is labeled `known-issue` on GitHub and explained in more detail in [`docs/known-issues.md`](known-issues.md).
+This is the final increment, so there is no next increment planned. The stretch features (#36 to #39) were closed as "not planned" and are labeled `known-issue` on GitHub. Issues #25 and #29 were closed because their work was done as part of other pull requests. Each is explained in more detail in [`docs/known-issues.md`](known-issues.md).
 
 **Stretch features not built**
 
@@ -103,6 +103,8 @@ Best regards,
 The Lease Up Noles Team
 
 ## 8) Link to video
+
+Our video did not record the team's cameras, so you can only hear our voices over the screen demo. We attached a screenshot as proof that we all took part.
 
 https://drive.google.com/file/d/11lLsxvmaAUAPw3x2foLDpFTZUQUs4wcd/view?usp=sharing
 
